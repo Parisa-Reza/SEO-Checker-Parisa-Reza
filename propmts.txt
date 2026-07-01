@@ -331,10 +331,6 @@ Recommendation
 Affected element
 
 
-
-
-
-
 ## PROMPT-9 :
 
 Implement the Go REST API.
@@ -347,9 +343,96 @@ Receive URL, Validate input, Call crawler, Call SEO analyzer, Return JSON, Imple
 
 Return production-quality API responses.
 
-## PROMPT-7 :
-## PROMPT-7 :
-## PROMPT-7 :
+
+
+## PROMPT-10 :
+
+Implement Django views.
+
+Create:
+
+Homepage
+
+Audit submission
+
+Loading page
+
+Results page
+
+History page
+
+The views should communicate with the Go API using HTTP requests.
+
+Handle API failures gracefully.
+
+Do not implement HTML yet.
+
+
+## PROMPT-11 :
+
+Design a modern SEO Audit dashboard using Django Templates and Bootstrap 5
+
+The interface should include:
+
+Homepage
+
+Audit form
+
+Loading indicator
+
+Summary cards
+
+SEO score
+
+Pass / Warning / Fail badges
+
+Issue cards
+
+Recommendation cards
+
+Responsive layout
+
+Professional color palette
+
+Avoid unnecessary JavaScript frameworks.
+
+
+
+
+## PROMPT-12 :
+
+Generate the results page.
+
+Display:
+
+Overall SEO Score
+
+Summary cards
+
+Passed checks
+
+Warnings
+
+Failed checks
+
+Recommendations
+
+Use Bootstrap components.
+
+The design should resemble professional SEO tools such as Ahrefs, SEMrush, or Screaming Frog while remaining simple
+
+
+
+
+## PROMPT-13 :
+ give me the exact commands to test the full audit flow end to end.
+ 
+## PROMPT-14 :
+The UI saying We are crawling the page and checking SEO signals for {{ url
+}}. 
+and the cwarling is not working. the page loading all the time ahwing no result.
+
+
 ## PROMPT-7 :
 ## PROMPT-7 :
 ## PROMPT-7 :
