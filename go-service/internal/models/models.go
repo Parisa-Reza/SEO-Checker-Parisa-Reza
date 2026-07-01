@@ -37,16 +37,19 @@ type AuditResult struct {
 
 // CrawlResult contains the HTML and extracted page structure.
 type CrawlResult struct {
-	URL        string    `json:"url"`
-	FinalURL   string    `json:"final_url"`
-	Title      string    `json:"title"`
-	HTML       string    `json:"html"`
-	StatusCode int       `json:"status_code"`
-	MetaTags   []MetaTag `json:"meta_tags"`
-	Headings   []Heading `json:"headings"`
-	Images     []Image   `json:"images"`
-	Links      []Link    `json:"links"`
-	Loaded     bool      `json:"loaded"`
+	URL          string    `json:"url"`
+	FinalURL     string    `json:"final_url"`
+	Title        string    `json:"title"`
+	HTML         string    `json:"html"`
+	StatusCode   int       `json:"status_code"`
+	MetaTags     []MetaTag `json:"meta_tags"`
+	CanonicalURL string    `json:"canonical_url"`
+	RobotsMeta   string    `json:"robots_meta"`
+	SchemaJSON   []string  `json:"schema_json"`
+	Headings     []Heading `json:"headings"`
+	Images       []Image   `json:"images"`
+	Links        []Link    `json:"links"`
+	Loaded       bool      `json:"loaded"`
 }
 
 // MetaTag stores metadata extracted from the page.

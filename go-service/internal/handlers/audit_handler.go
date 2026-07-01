@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strings"
 
+	"seo-service/internal/analyzer"
 	"seo-service/internal/crawler"
 	"seo-service/internal/models"
 )
@@ -55,12 +56,31 @@ func (h *AuditHandler) Handle(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	analyzer, err := analyzer.NewAnalyzer(req.URL)
+	if err != nil {
+		http.Error(w, "invalid base url", http.StatusBadRequest)
+		return
+	}
+
+	results := analyzer.Analyze(crawlResult)
+	pass, warning, fail := 0, 0, 0
+	for _, item := range results {
+		switch item.Status {
+		case "pass":
+			pass++
+		case "warning":
+			warning++
+		case "fail":
+			fail++
+		}
+	}
+
 	response := models.AuditResponse{
 		Success:         true,
 		URL:             req.URL,
 		SEOScore:        0,
-		Summary:         models.Summary{},
-		Results:         []models.AuditResult{},
+		Summary:         models.Summary{Pass: pass, Warning: warning, Fail: fail},
+		Results:         results,
 		Warnings:        []string{},
 		Recommendations: []string{},
 		Crawl:           crawlResult,

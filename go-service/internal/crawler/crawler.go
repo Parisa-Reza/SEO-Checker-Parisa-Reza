@@ -89,6 +89,9 @@ func (c *Crawler) Crawl(rawURL string) (*models.CrawlResult, error) {
 	doc, err := html.Parse(strings.NewReader(htmlContent))
 	if err == nil {
 		result.MetaTags = extractMetaTags(doc)
+		result.CanonicalURL = extractCanonicalURL(doc)
+		result.RobotsMeta = extractRobotsMeta(doc)
+		result.SchemaJSON = extractSchemaOrg(doc)
 		result.Headings = extractHeadings(doc)
 		result.Images = extractImages(doc)
 		result.Links = extractLinks(doc)
@@ -190,6 +193,84 @@ func extractLinks(doc *html.Node) []models.Link {
 	}
 	walk(doc)
 	return links
+}
+
+func extractCanonicalURL(doc *html.Node) string {
+	var canonical string
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if n.Type == html.ElementNode && n.Data == "link" {
+			var rel, href string
+			for _, attr := range n.Attr {
+				switch attr.Key {
+				case "rel":
+					rel = strings.ToLower(attr.Val)
+				case "href":
+					href = attr.Val
+				}
+			}
+			if rel == "canonical" && href != "" {
+				canonical = href
+				return
+			}
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+	}
+	walk(doc)
+	return canonical
+}
+
+func extractRobotsMeta(doc *html.Node) string {
+	var robots string
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if n.Type == html.ElementNode && n.Data == "meta" {
+			var name, content string
+			for _, attr := range n.Attr {
+				switch attr.Key {
+				case "name":
+					name = strings.ToLower(attr.Val)
+				case "content":
+					content = attr.Val
+				}
+			}
+			if name == "robots" {
+				robots = content
+				return
+			}
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+	}
+	walk(doc)
+	return robots
+}
+
+func extractSchemaOrg(doc *html.Node) []string {
+	var scripts []string
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if n.Type == html.ElementNode && n.Data == "script" {
+			var typ string
+			for _, attr := range n.Attr {
+				if attr.Key == "type" {
+					typ = strings.ToLower(attr.Val)
+					break
+				}
+			}
+			if typ == "application/ld+json" {
+				scripts = append(scripts, strings.TrimSpace(textContent(n)))
+			}
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+	}
+	walk(doc)
+	return scripts
 }
 
 func textContent(n *html.Node) string {
