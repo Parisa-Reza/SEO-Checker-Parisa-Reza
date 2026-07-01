@@ -433,6 +433,12 @@ The UI saying We are crawling the page and checking SEO signals for {{ url
 and the cwarling is not working. the page loading all the time ahwing no result.
 
 
-## PROMPT-7 :
-## PROMPT-7 :
-## PROMPT-7 :
+## PROMPT-15:
+
+The audit service could not be reached: 502 Server Error: Bad Gateway for url: http://localhost:8080/audit
+what is the reason and how to solve this?>
+
+## PROMPT-16 : go service works on powershell and all the seo based content returned in the terminal  but the browswer says localhost refused to connect.
+what is the exact issue? guide me step by Step
+
+## PROMPT-16 : everything worked...now how to check if that if postgresql stores data or not give step by step Commands

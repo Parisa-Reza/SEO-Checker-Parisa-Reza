@@ -2,9 +2,12 @@ package crawler
 
 import (
 	"fmt"
+	"io"
+	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/playwright-community/playwright-go"
 	"golang.org/x/net/html"
@@ -36,6 +39,20 @@ func (c *Crawler) Crawl(rawURL string) (*models.CrawlResult, error) {
 		return nil, fmt.Errorf("invalid url: %s", rawURL)
 	}
 
+	result, playwrightErr := c.crawlWithPlaywright(rawURL)
+	if playwrightErr == nil {
+		return result, nil
+	}
+
+	result, httpErr := c.crawlWithHTTP(rawURL)
+	if httpErr == nil {
+		return result, nil
+	}
+
+	return nil, fmt.Errorf("playwright crawl failed: %w; http fallback failed: %v", playwrightErr, httpErr)
+}
+
+func (c *Crawler) crawlWithPlaywright(rawURL string) (*models.CrawlResult, error) {
 	pw, err := playwright.Run()
 	if err != nil {
 		return nil, fmt.Errorf("failed to start playwright: %w", err)
@@ -77,6 +94,46 @@ func (c *Crawler) Crawl(rawURL string) (*models.CrawlResult, error) {
 		statusCode = response.Status()
 	}
 
+	return buildCrawlResult(rawURL, finalURL, title, htmlContent, statusCode), nil
+}
+
+func (c *Crawler) crawlWithHTTP(rawURL string) (*models.CrawlResult, error) {
+	client := &http.Client{
+		Timeout: time.Duration(c.TimeoutMS) * time.Millisecond,
+	}
+
+	req, err := http.NewRequest(http.MethodGet, rawURL, nil)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create request: %w", err)
+	}
+	req.Header.Set("User-Agent", "Mozilla/5.0 (compatible; SEO-Audit-Bot/1.0)")
+
+	response, err := client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("http request failed: %w", err)
+	}
+	defer response.Body.Close()
+
+	body, err := io.ReadAll(response.Body)
+	if err != nil {
+		return nil, fmt.Errorf("failed to read response body: %w", err)
+	}
+
+	htmlContent := string(body)
+	finalURL := rawURL
+	if response.Request != nil && response.Request.URL != nil {
+		finalURL = response.Request.URL.String()
+	}
+
+	title := ""
+	if doc, err := html.Parse(strings.NewReader(htmlContent)); err == nil {
+		title = extractTitle(doc)
+	}
+
+	return buildCrawlResult(rawURL, finalURL, title, htmlContent, response.StatusCode), nil
+}
+
+func buildCrawlResult(rawURL, finalURL, title, htmlContent string, statusCode int) *models.CrawlResult {
 	result := &models.CrawlResult{
 		URL:        rawURL,
 		FinalURL:   finalURL,
@@ -97,7 +154,26 @@ func (c *Crawler) Crawl(rawURL string) (*models.CrawlResult, error) {
 		result.Links = extractLinks(doc)
 	}
 
-	return result, nil
+	return result
+}
+
+func extractTitle(doc *html.Node) string {
+	var title string
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if title != "" {
+			return
+		}
+		if n.Type == html.ElementNode && n.Data == "title" {
+			title = strings.TrimSpace(textContent(n))
+			return
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
+	}
+	walk(doc)
+	return title
 }
 
 func extractMetaTags(doc *html.Node) []models.MetaTag {
