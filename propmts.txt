@@ -191,3 +191,123 @@ for the further next prompts you will keep this very prompt as a reference for d
 
 now help me with the project initialization and installing dependencies for this project only for python(Django) step by step
 
+
+## PROMT-3 :
+
+Based on the approved architecture, design the PostgreSQL database.
+
+Do not generate Django models yet.
+
+Design:
+
+- Tables
+- Columns
+- Data types
+- Relationships
+- Primary keys
+- Foreign keys
+- Indexes
+
+The database should support:
+
+- Audit history
+- Website URL
+- SEO score
+- Audit timestamp
+- Individual SEO checks
+- Recommendations
+- Future scalability
+
+Explain why each table exists and help me with the command line
+
+
+
+## PROMPT-4 :
+
+i dont have any access to sudo. Guide me to use postgrsql using docker container and create a compose file
+
+## PROMPT-5 :
+
+Phase 1
+
+AI generates API Specification, POST /audit, Request, Response, Status Codes, Errors. Validation
+
+No code. Just documentation.
+
+Phase 2
+
+Now implement the Go API.
+
+go-service/
+
+main.go
+
+handlers/
+
+    audit_handler.go
+
+routes/
+
+    routes.go
+
+The Go code follows the specification.
+
+Phase 3
+
+Implement Django. Django reads the specification and knows
+
+POST localhost:8080/audit with
+
+{
+    "url":"https://example.com"
+}
+
+
+## PROMPT-6 :
+
+Now generate models.
+
+Generate Django models based on the approved PostgreSQL schema.
+
+Follow Django ORM best practices.
+
+Include:
+
+Audit, AuditResult, Timestamp fields, Relationships, Indexes, Validation
+
+Do not generate views yet and guide me with any commands in the terminal for the migration
+
+
+## PROMPT-7 :
+
+now 
+
+Implement the Playwright crawler inside the go-service.
+
+The crawler should:
+
+- Open any public URL
+- Wait until the page finishes loading
+- Handle redirects
+- Handle timeouts
+- Extract HTML
+- Extract page title
+
+
+## PROMPT-8 :
+
+WaitUntil: playwright.WaitUntilStateNetworkidle,
+why you changed this from the previous one playwright.String("networkidle") ?? expalin shorttly
+
+## PROMPT-9 :
+
+
+
+
+## PROMPT-7 :
+## PROMPT-7 :
+## PROMPT-7 :
+## PROMPT-7 :
+## PROMPT-7 :
+## PROMPT-7 :
+## PROMPT-7 :
