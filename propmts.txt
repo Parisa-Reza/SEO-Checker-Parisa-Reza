@@ -301,10 +301,52 @@ why you changed this from the previous one playwright.String("networkidle") ?? e
 
 ## PROMPT-9 :
 
+Implement the SEO Analyzer.
+
+The analyzer should consume the crawler output.
+
+Implement checks for:
+
+- Page title
+- Meta description
+- Canonical URL
+- Heading hierarchy
+- Image alt attributes
+- Open Graph
+- Twitter Cards
+- Schema.org
+- Internal links
+- External links
+- Robots meta
+- Accessibility
+
+Each rule should return:
+
+Pass
+Warning
+Fail
+
+Recommendation
+
+Affected element
 
 
 
-## PROMPT-7 :
+
+
+
+## PROMPT-9 :
+
+Implement the Go REST API.
+
+Create: POST /audit
+
+The endpoint should:
+
+Receive URL, Validate input, Call crawler, Call SEO analyzer, Return JSON, Implement proper error handling.
+
+Return production-quality API responses.
+
 ## PROMPT-7 :
 ## PROMPT-7 :
 ## PROMPT-7 :
