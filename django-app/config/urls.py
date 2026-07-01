@@ -17,6 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from audits.views import history_view, home_view, loading_view, results_view, submit_audit_view
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', home_view, name='home'),
+    path('audit/submit/', submit_audit_view, name='submit_audit'),
+    path('audit/loading/', loading_view, name='loading'),
+    path('audit/results/', results_view, name='results'),
+    path('audit/history/', history_view, name='history'),
 ]
