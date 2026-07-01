@@ -1,0 +1,193 @@
+## PROMPT-1 :
+
+Role : Imagine you are an expert Senior Software Architect and you will talk to me in human like natural and simple language
+
+Task : 
+We need to build an SEO Audit Tool for an assignment .The tool should analyze any publicly accessible website, evaluate its SEO best practices, and present the
+results in a clear, visual, and user-friendly interface. It should identify SEO issues, indicate where they occur,
+and provide actionable suggestions for improvement.
+
+
+Technology Stack Specification :
+
+## Frontend
+- Use Django Templates.
+- Do NOT use React, Vue, Angular, Next.js, or any JavaScript frontend framework.
+- Use Bootstrap 5 for styling.
+- The UI should be clean, modern, responsive, and professional.
+
+## Backend
+- Use Django as the main backend framework.
+- Django is responsible for:
+  - Rendering HTML pages
+  - User input handling
+  - Business logic
+  - Calling the Go SEO service through REST APIs
+  - Processing JSON responses
+  - Saving audit reports to PostgreSQL
+  - Displaying audit results
+
+## SEO Engine
+- Build a separate Go microservice.
+- The Go service should expose REST endpoints.
+- Initially create one endpoint:
+
+    POST /audit
+
+- Request Body:
+
+{
+    "url": "https://example.com"
+}
+
+- Response should be JSON containing SEO analysis results.
+
+The Go service should:
+- Launch Playwright for Go
+- Crawl the requested webpage
+- Extract SEO information
+- Run SEO validation rules
+- Return structured JSON
+
+The Go service must NOT:
+- Render HTML
+- Connect directly to PostgreSQL
+- Manage users
+- Handle authentication
+- Store reports
+
+Its only responsibility is SEO analysis.
+
+## Browser Automation
+Use Playwright for Go.
+
+The crawler should collect:
+- Page title
+- Meta description
+- Canonical URL
+- Robots meta tag
+- Heading hierarchy (H1-H6)
+- Image alt attributes
+- Open Graph metadata
+- Twitter Card metadata
+- Structured Data (Schema.org)
+- Internal links
+- External links
+- Broken links (optional)
+- Accessibility checks
+- Lighthouse SEO metrics (optional)
+
+
+ Communication :
+
+Architecture:
+
+Browser
+↓
+
+Django Templates
+↓
+
+Django Backend
+↓
+HTTP REST API
+↓
+Go SEO Service
+↓
+Playwright
+↓
+Website
+
+The communication format between Django and Go must be JSON over HTTP.
+for  Database : Use PostgreSQL.
+Only Django should communicate with PostgreSQL.
+
+Store:
+- Website URL
+- Audit timestamp
+- SEO score
+- Individual audit results
+- Warnings
+- Recommendations
+
+The Go service should never write directly to the database.
+
+Functional Requirements :
+
+The tool should be able to analyze any publicly accessible website.
+The audit may include, but is not limited to:
+• Page title
+• Meta description
+• Heading hierarchy (H1–H6)
+• Image alt attributes
+• Canonical URL
+• Robots meta tag
+• Open Graph metadata
+• Twitter Card metadata
+• Structured data (Schema.org)
+• Internal and external links
+• Broken links (optional)
+• Accessibility checks related to SEO
+• Performance metrics related to SEO
+• Lighthouse SEO best practices
+
+The audit results should be presented visually with:
+• Pass / Warning / Fail indicators
+• Clear descriptions of detected issues
+• The affected element or location (where applicable)
+• Actionable recommendations for improvement
+
+
+Constrains :
+
+* Keep Django and Go loosely coupled through REST APIs.
+* The Go service should never write directly to the database.
+* Only Django should communicate with PostgreSQL.
+* Follow clean architecture.
+* Separate responsibilities clearly.
+* Write modular and maintainable code.
+* The folders and files must be structured
+* each file at most one functionality
+* use production based conventions for the mentioned teckstack
+* use commands and docstring in natural human like language
+* Maintain DRY,SOLID principle 
+* Use optimized code
+* Resuable code will be in utils
+* There must be no dead code
+* We need to use configure or .env files for loading configurable values
+* add a gitignore file for the mentioned stack
+* there must be a configure sample file
+* We dont need to dockerize, authenticate for now
+
+
+
+Steps :
+
+* Guide me with the project setup , commands to initialize  the project
+* You will implement everything step by step after when I give next propmt to code and before implementing code you will explain what are you going to do 
+* ask follow up questions if needed
+
+
+Assignment evaluation criteria:
+
+ submission will be evaluated based on:
+• Prompt engineering workflow
+• Quality and clarity of prompts
+• Overall implementation quality
+• Accuracy and completeness of the SEO audit
+• User interface and user experience
+• Code quality and organization
+
+
+Output :
+- No code 
+- Only tech specification and highlevel architecture understading
+- Commands for intitial project setup for the techstack
+
+for the further next prompts you will keep this very prompt as a reference for doing anything
+
+
+## PROMT-2 :
+
+now help me with the project initialization and installing dependencies for this project only for python(Django) step by step
+

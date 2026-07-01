@@ -1,0 +1,128 @@
+# Python
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+
+# Virtual Environment
+
+venv/
+.venv/
+env/
+ENV/
+
+
+# Django
+
+*.log
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# Local settings
+local_settings.py
+
+
+# Environment Variables
+
+.env
+.env.*
+!.env.example
+
+
+# Go
+
+# Compiled binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binaries
+*.test
+
+# Coverage
+*.out
+coverage.out
+
+# Build folders
+bin/
+dist/
+build/
+
+
+# Playwright
+
+playwright-report/
+test-results/
+
+# Browser downloads (if stored locally)
+ms-playwright/
+
+
+# IDEs
+
+.vscode/
+.idea/
+
+# Allow shared VS Code settings if desired
+!.vscode/extensions.json
+!.vscode/settings.json
+
+
+# Operating System
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+
+# Logs
+
+*.log
+logs/
+*.pid
+
+
+# Temporary Files
+
+tmp/
+temp/
+.cache/
+
+
+# Node (Playwright tooling)
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# PostgreSQL
+
+*.dump
+*.sql
+
+
+# Render
+
+.render/
+
+
+# Git
+
+*.orig
