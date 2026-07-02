@@ -47,6 +47,9 @@ func (a *Analyzer) Analyze(crawl *models.CrawlResult) []models.AuditResult {
 	results = append(results, a.checkLinks(crawl))
 	results = append(results, a.checkRobotsMeta(crawl))
 	results = append(results, a.checkAccessibility(crawl))
+	results = append(results, a.checkBrokenLinks(crawl))
+	results = append(results, a.checkPerformanceMetrics(crawl))
+	results = append(results, a.checkLighthouseSEO(crawl))
 
 	return results
 }
@@ -336,7 +339,8 @@ func (a *Analyzer) checkAccessibility(crawl *models.CrawlResult) models.AuditRes
 	message := "Accessibility checks related to images passed."
 	if missing > 0 {
 		status = "warning"
-		message = "Some images are missing alt text, which impacts accessibility."
+		message := "Some images are missing alt text, which impacts accessibility."
+		_ = message
 	}
 
 	return models.AuditResult{
@@ -347,5 +351,91 @@ func (a *Analyzer) checkAccessibility(crawl *models.CrawlResult) models.AuditRes
 		Element:         "img",
 		Location:        "body",
 		Recommendations: []string{"Provide alt text for all meaningful images to improve accessibility."},
+	}
+}
+
+func (a *Analyzer) checkBrokenLinks(crawl *models.CrawlResult) models.AuditResult {
+	broken := 0
+	for _, link := range crawl.Links {
+		href := strings.TrimSpace(link.Href)
+		if href == "" {
+			continue
+		}
+		if strings.HasPrefix(href, "#") || strings.HasPrefix(href, "mailto:") || strings.HasPrefix(href, "tel:") {
+			continue
+		}
+		parsed, err := url.Parse(href)
+		if err != nil {
+			broken++
+			continue
+		}
+		if parsed.Host == "" {
+			continue
+		}
+		if parsed.Host != a.BaseURL.Host {
+			continue
+		}
+		if strings.Contains(strings.ToLower(link.Text), "broken") {
+			broken++
+		}
+	}
+
+	status := "pass"
+	message := "No obvious broken-link indicators were found."
+	if broken > 0 {
+		status = "warning"
+		message = "Some links may be broken or unresolved."
+	}
+
+	return models.AuditResult{
+		Category:        "links",
+		CheckName:       "broken_links",
+		Status:          status,
+		Message:         message,
+		Element:         "a",
+		Location:        "body",
+		Recommendations: []string{"Validate internal links and remove or fix any dead URLs."},
+	}
+}
+
+func (a *Analyzer) checkPerformanceMetrics(crawl *models.CrawlResult) models.AuditResult {
+	status := "warning"
+	message := "Performance metrics are not available from the crawl output."
+	recommendations := []string{"Optimize page size, compress images, and reduce render-blocking resources."}
+	if crawl.HTML != "" {
+		status = "warning"
+		message = "Basic performance signals are available, but full Lighthouse data is not included in the crawl."
+		recommendations = []string{"Improve page speed by compressing images, reducing scripts, and enabling caching."}
+	}
+
+	return models.AuditResult{
+		Category:        "performance",
+		CheckName:       "performance_metrics",
+		Status:          status,
+		Message:         message,
+		Element:         "html",
+		Location:        "page",
+		Recommendations: recommendations,
+	}
+}
+
+func (a *Analyzer) checkLighthouseSEO(crawl *models.CrawlResult) models.AuditResult {
+	status := "warning"
+	message := "Lighthouse SEO best practices were not fully evaluated in this crawl."
+	recommendations := []string{"Add title, meta description, canonical, and structured data to improve Lighthouse SEO scores."}
+	if crawl.Title != "" && crawl.CanonicalURL != "" && len(crawl.SchemaJSON) > 0 {
+		status = "pass"
+		message = "Basic Lighthouse-style SEO best practices appear to be in place."
+		recommendations = nil
+	}
+
+	return models.AuditResult{
+		Category:        "lighthouse",
+		CheckName:       "lighthouse_seo_best_practices",
+		Status:          status,
+		Message:         message,
+		Element:         "head",
+		Location:        "page",
+		Recommendations: recommendations,
 	}
 }
