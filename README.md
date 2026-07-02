@@ -9,6 +9,12 @@ This project was developed as part of an internship assignment with a strong emp
 ## Live Link
 > https://seo-checker-parisa-reza-django-app.onrender.com/
 
+##  Deployment Note
+
+This project is deployed on **Render's free tier** using separate services for the Django application, Go SEO service, and PostgreSQL database.
+
+Free-tier Render services automatically **spin down after a period of inactivity**. The first request after inactivity may take **30–90 seconds** while the service wakes up. During this time, the application may temporarily display a **502 Bad Gateway** or a loading page. Once the services are awake, subsequent requests work normally.
+
 ## Main Objective
 
 The primary objective of this project is to demonstrate an effective **Vibe Coding workflow** by building a functional SEO auditing application using AI-powered development tools.
@@ -26,13 +32,15 @@ The application itself is the result of an iterative prompt-driven development p
 ---
 ## Quick Preview
 <img width="1143" height="396" alt="Capture3" src="https://github.com/user-attachments/assets/6d01e6d2-d9f0-4e44-bb03-a1ccbfe8098a" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-17-50" src="https://github.com/user-attachments/assets/92ae36f9-6176-4330-9a63-1978c03c1059" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-21-02" src="https://github.com/user-attachments/assets/0da62ed2-4779-46fe-96f0-5b2b32506473" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-18-05" src="https://github.com/user-attachments/assets/87d9bc83-e013-4227-ac9f-1af1f84bff47" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-18-12" src="https://github.com/user-attachments/assets/fd335f84-08d3-423f-b924-747f22c0ec53" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-18-21" src="https://github.com/user-attachments/assets/9c5910e0-7400-497c-994c-2db1f6951a5e" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-18-26" src="https://github.com/user-attachments/assets/40a3b117-2622-4650-a0a6-c52151e9d05f" />
-<img width="1920" height="1080" alt="Screenshot from 2026-07-02 16-18-37" src="https://github.com/user-attachments/assets/c272d389-24e9-44c6-944e-301a9f6f8d63" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-56-58" src="https://github.com/user-attachments/assets/cad6418b-1b79-405d-bcd0-689a06336266" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-21-02" src="https://github.com/user-attachments/assets/ec213201-c7c8-49a5-9bca-7bfe0e118c5a" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-57-07" src="https://github.com/user-attachments/assets/f24d9c97-58c4-4809-b49c-43646f407d2e" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-57-13" src="https://github.com/user-attachments/assets/ae67d7e6-d789-4fcf-8bfa-3977c3a3bd3a" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-57-23" src="https://github.com/user-attachments/assets/2359580d-b1ec-41b2-a3f3-2b2503bd68b5" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 18-58-34" src="https://github.com/user-attachments/assets/7ccb2e96-1afc-467a-9d4b-389818c33ea7" />
+<img width="1920" height="1080" alt="Screenshot from 2026-07-02 19-01-18" src="https://github.com/user-attachments/assets/86401d80-d48b-4d3a-8b9a-49877327d79d" />
+
+
 
 
 ---
