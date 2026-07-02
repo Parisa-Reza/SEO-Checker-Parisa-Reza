@@ -6,7 +6,9 @@ This project was developed as part of an internship assignment with a strong emp
 
 ---
 
-# Main Objective
+## Live Link
+> https://seo-checker-parisa-reza-django-app.onrender.com/
+## Main Objective
 
 The primary objective of this project is to demonstrate an effective **Vibe Coding workflow** by building a functional SEO auditing application using AI-powered development tools.
 
@@ -71,6 +73,7 @@ Each audit provides:
 | HTTP Communication | REST API, JSON |
 | Code Quality | Ruff |
 | Environment Configuration | .env files |
+| Deployment | Render,Gunicorn |
 
 ---
 
