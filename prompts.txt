@@ -429,8 +429,7 @@ The design should resemble professional SEO tools such as Ahrefs, SEMrush, or Sc
  
 ## PROMPT-14 :
 The UI saying We are crawling the page and checking SEO signals for {{ url
-}}. 
-and the cwarling is not working. the page loading all the time ahwing no result.
+}}. and the cwarling is not working. the page loading all the time ahwing no result.
 
 
 ## PROMPT-15:
@@ -442,3 +441,38 @@ what is the reason and how to solve this?>
 what is the exact issue? guide me step by Step
 
 ## PROMPT-16 : everything worked...now how to check if that if postgresql stores data or not give step by step Commands
+
+## PROMPT-17 : 
+
+Analyze the entire project and identify dead code.
+
+Remove:
+- Unused imports
+- Unused variables
+- Unused functions
+- Unused classes
+- Unused files
+- Unused constants
+- Unreachable code
+- Commented-out code that is no longer needed
+
+Do not remove:
+- Public APIs
+- Code referenced dynamically (reflection, dependency injection, routing, decorators, signals, configuration, or string-based lookups)
+- Do not touch the configuration file
+
+After making changes:
+1. Ensure the project still builds successfully.
+2. Explain every deletion and why it was safe.
+
+## PROMPT-18 :
+
+Check whether `history.html` is actually being used in the application.I do not see any "History" page or feature in the UI, so verify whether the functionality is incomplete, hidden, or no longer connected.
+ If the history feature was intended but is not implemented, explain what is missing and recommend whether `history.html` should be integrated into the UI or removed from the project.
+ first Only analyze the project , then explain and implement
+
+
+## PROMPT-19 :
+ django.db.utils.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  password authentication failed for user "seo_audit_user"
+  what is the error and guide me to fix this
+

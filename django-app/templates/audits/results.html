@@ -33,7 +33,10 @@
                 <h2 class="fw-bold mb-1">SEO Audit Results</h2>
                 <p class="text-muted mb-0">{{ audit.source_url }}</p>
             </div>
-            <a href="{% url 'home' %}" class="btn btn-outline-primary">Run Another Audit</a>
+            <div class="d-flex gap-2">
+                <a href="{% url 'history' %}" class="btn btn-outline-secondary">View History</a>
+                <a href="{% url 'home' %}" class="btn btn-outline-primary">Run Another Audit</a>
+            </div>
         </div>
 
         <div class="card card-soft mb-4">
