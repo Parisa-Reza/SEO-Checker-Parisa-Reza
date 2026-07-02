@@ -476,3 +476,37 @@ Check whether `history.html` is actually being used in the application.I do not 
  django.db.utils.OperationalError: connection to server at "localhost" (127.0.0.1), port 5432 failed: FATAL:  password authentication failed for user "seo_audit_user"
   what is the error and guide me to fix this
 
+
+
+## PROMPT-20 : 
+
+Analyze the entire project and identify dead code.
+
+Remove:
+- Unused imports
+- Unused variables
+- Unused functions
+- Unused classes
+- Unused files
+- Unused constants
+- Unreachable code
+- Commented-out code that is no longer needed
+
+Do not remove:
+- Public APIs
+- Code referenced dynamically (reflection, dependency injection, routing, decorators, signals, configuration, or string-based lookups)
+- Do not touch the configuration file
+
+After making changes:
+1. Ensure the project still builds successfully.
+2. Explain every deletion and why it was safe.
+
+
+
+## PROMPT-21 : 
+
+this is the assignment now write a Readme file for this project which include project name, description, main objective which is vibe coding prompt engineering , quick preview with screen shots , techstack, how do golang, django , db , crawler coordinate  and their flow, project setup for if some one wants to clone my repo and run the project 
+
+## PROMPT-22 : 
+i want to deploy the project in the render now how to do it?? this is my folder structure ....if you need any file for code tell me and guide me step by step for deployment
+
